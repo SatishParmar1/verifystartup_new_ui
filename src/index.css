@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --ink: #070a12;
+  --ink-2: #1a2130;
+  --muted: #5a6475;
+  --faint: #8a93a3;
+  --line: #e4e8ef;
+  --sky: #eef4fe;
+  --sky-2: #dfeafc;
+  --sky-3: #c3d8f8;
+  --inv: #070a12;
+  --inv-fg: #ffffff;
+  --chip: #e9edf4;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Google Sans Code", ui-monospace, monospace;
+
+  /* Brand palette (Logo Branding v1.0) */
+  --color-blue: #266fdd;
+  --color-blue-dark: #124a9b;
+  --color-blue-bright: #3a82ee;
+
+  /* Theme-aware tokens */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-sky: var(--sky);
+  --color-sky-2: var(--sky-2);
+  --color-sky-3: var(--sky-3);
+  --color-inv: var(--inv);
+  --color-inv-fg: var(--inv-fg);
+  --color-chip: var(--chip);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); transition: background-color .5s, color .5s; overflow-x: clip; }
+  ::selection { background: var(--sky-3); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; border-radius: 6px; }
+}
+
+@utility container-x { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 1.25rem; @media (width >= 48rem) { padding-inline: 2rem; } }
+@utility text-pretty { text-wrap: pretty; }
+@utility bg-dots { background-image: radial-gradient(rgb(255 255 255 / 0.22) 1px, transparent 1px); background-size: 4px 4px; }
+@utility bg-dots-blue { background-image: radial-gradient(rgb(38 111 221 / 0.16) 1px, transparent 1px); background-size: 22px 22px; }
+@utility bg-grid-soft {
+  background-image: linear-gradient(to right, rgb(18 74 155 / 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgb(18 74 155 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* Photo treatment: cool, slightly desaturated so every image sits in the blue palette */
+@utility photo-grade { filter: saturate(0.75) contrast(1.04); }
+
+/* Product visuals: the dot grid behind them drifts slowly */
+@keyframes dots-drift { to { background-position: 22px 22px; } }
+.dots-drift { animation: dots-drift 9s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
