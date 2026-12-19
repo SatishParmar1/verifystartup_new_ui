@@ -26,3 +26,7 @@ The build goes to `dist/`.
 - `src/components/Assets.tsx` – the small product visuals shown inside cards
 - `src/lib/content.ts` – all page copy, plans and links
 - `public/images/`, `public/videos/` – photos and the closing video
+
+## Deploy on Vercel
+
+Import this repository in Vercel. `vercel.json` already sets the build (`npm run build`, output `dist`) and sends every page address to `index.html`, so links such as `/founders` and `/investors` open directly and survive a refresh.
